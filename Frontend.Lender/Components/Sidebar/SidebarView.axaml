@@ -18,35 +18,55 @@
             <StackPanel Spacing="6" Margin="8,12,8,0">
                 <Button x:Name="DashboardButton" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Stretch">
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <Image Source="/Assets/Icons/Dashboard.png" Width="26" Height="26" />
+                        <Border Width="26" Height="26" Background="{Binding $parent[Button].Foreground}">
+                            <Border.OpacityMask>
+                                <ImageBrush Source="/Assets/Icons/Dashboard.png" />
+                            </Border.OpacityMask>
+                        </Border>
                         <TextBlock Text="Dashboard" FontWeight="SemiBold" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
 
                 <Button x:Name="LeningenButton" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Stretch">
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <Image Source="/Assets/Icons/Leningen.png" Width="26" Height="26" />
+                        <Border Width="26" Height="26" Background="{Binding $parent[Button].Foreground}">
+                            <Border.OpacityMask>
+                                <ImageBrush Source="/Assets/Icons/Leningen.png" />
+                            </Border.OpacityMask>
+                        </Border>
                         <TextBlock Text="Leningen" FontWeight="SemiBold" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
 
                 <Button x:Name="ItemsButton" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Stretch">
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <Image Source="/Assets/Icons/Producten.png" Width="26" Height="26" />
+                        <Border Width="26" Height="26" Background="{Binding $parent[Button].Foreground}">
+                            <Border.OpacityMask>
+                                <ImageBrush Source="/Assets/Icons/Producten.png" />
+                            </Border.OpacityMask>
+                        </Border>
                         <TextBlock Text="Items" FontWeight="SemiBold" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
 
                 <Button x:Name="ProfielButton" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Stretch">
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <Image Source="/Assets/Icons/Profiel.png" Width="26" Height="26" />
+                        <Border Width="26" Height="26" Background="{Binding $parent[Button].Foreground}">
+                            <Border.OpacityMask>
+                                <ImageBrush Source="/Assets/Icons/Profiel.png" />
+                            </Border.OpacityMask>
+                        </Border>
                         <TextBlock Text="Profiel" FontWeight="SemiBold" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
 
                 <Button Background="Transparent" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Stretch">
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <Image Source="/Assets/Icons/Uitloggen.png" Width="26" Height="26" />
+                        <Border Width="26" Height="26" Background="{Binding $parent[Button].Foreground}">
+                            <Border.OpacityMask>
+                                <ImageBrush Source="/Assets/Icons/Uitloggen.png" />
+                            </Border.OpacityMask>
+                        </Border>
                         <TextBlock Text="Uitloggen" FontWeight="SemiBold" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
