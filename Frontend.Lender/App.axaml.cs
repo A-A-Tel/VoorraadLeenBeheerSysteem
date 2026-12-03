@@ -33,7 +33,7 @@ public class App : Application
         ServiceProvider services = serviceCollection.BuildServiceProvider();
         MainWindowViewModel main = services.GetRequiredService<MainWindowViewModel>();
         INavigationService navigation = services.GetRequiredService<INavigationService>();
-        navigation.NavigateToAsync<DashboardPageViewModel>().GetAwaiter().GetResult();
+        navigation.NavigateToAsync<LoginScanPageViewModel>().GetAwaiter().GetResult();
 
         switch (ApplicationLifetime)
         {
