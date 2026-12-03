@@ -44,7 +44,7 @@
                     </StackPanel>
                 </Button>
 
-                <Button Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Stretch">
+                <Button Background="Transparent" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Stretch">
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <Image Source="/Assets/Icons/Uitloggen.png" Width="26" Height="26" />
                         <TextBlock Text="Uitloggen" FontWeight="SemiBold" VerticalAlignment="Center" />
