@@ -3,8 +3,18 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:dashboard="clr-namespace:FrontendLender.ViewModels.Dashboard"
+             xmlns:sidebar="clr-namespace:FrontendLender.Components.Sidebar"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="{x:Type dashboard:DashboardPageViewModel}"
              x:Class="FrontendLender.Views.Dashboard.DashboardPageView">
-    <TextBlock Text="{Binding JwtToken}"></TextBlock>
+
+    <Grid ColumnDefinitions="Auto,*">
+        <!-- Links: sidebar -->
+        <sidebar:SidebarView Grid.Column="0" ActiveTab="Dashboard"/>
+
+        <!-- Rechts: pagina-inhoud -->
+        <Border Grid.Column="1" Padding="20">
+            <TextBlock Text="{Binding JwtToken}"/>
+        </Border>
+    </Grid>
 </UserControl>

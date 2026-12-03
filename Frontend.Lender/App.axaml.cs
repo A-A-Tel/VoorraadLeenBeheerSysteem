@@ -2,7 +2,9 @@ using System.Reflection;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using FrontendLender.ViewModels.Dashboard;
 using FrontendLender.ViewModels.LoginScan;
+using FrontendLender.Views.Dashboard;
 using FrontendShared.Extensions;
 using FrontendShared.Services;
 using FrontendShared.ViewModels;
@@ -31,7 +33,7 @@ public class App : Application
         ServiceProvider services = serviceCollection.BuildServiceProvider();
         MainWindowViewModel main = services.GetRequiredService<MainWindowViewModel>();
         INavigationService navigation = services.GetRequiredService<INavigationService>();
-        navigation.NavigateToAsync<LoginScanPageViewModel>().GetAwaiter().GetResult();
+        navigation.NavigateToAsync<DashboardPageViewModel>().GetAwaiter().GetResult();
 
         switch (ApplicationLifetime)
         {
