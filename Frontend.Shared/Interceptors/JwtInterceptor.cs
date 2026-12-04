@@ -5,7 +5,9 @@ using Grpc.Core.Interceptors;
 
 namespace FrontendShared.Interceptors;
 
-public class JwtInterceptor(IGrpcService grpc) : Interceptor
+public class JwtInterceptor(
+    IGrpcService grpcService
+    ) : Interceptor
 {
     private ClientInterceptorContext<TRequest, TResponse> AddToken<TRequest, TResponse>(
         ClientInterceptorContext<TRequest, TResponse> context)
@@ -14,7 +16,7 @@ public class JwtInterceptor(IGrpcService grpc) : Interceptor
     {
         Metadata headers = context.Options.Headers ?? [];
 
-        string? token = grpc.JwtToken;
+        string? token = grpcService.JwtToken;
 
         if (!string.IsNullOrWhiteSpace(token)) headers.Add("Authorization", $"Bearer {token}");
 

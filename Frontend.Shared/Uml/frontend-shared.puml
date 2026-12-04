@@ -1,0 +1,113 @@
+@startuml
+
+!pragma layout elk
+
+package FrontendShared {
+
+    package Extensions {
+
+        class AvaloniaServiceExtensions <<static>> {
+            + AddViewModels(this services: IServiceCollection, assembly: Assembly): IServiceCollection {static}
+            + AddApplicationServices(this services: IServiceCollection): IServiceCollection {static}
+        }
+
+        class GrpcClientServiceExtensions <<static>> {
+            + AddGrpcClients(this services: IServiceCollection, assembly: Assembly): IServiceCollection {static}
+        }
+    }
+
+    package Interceptors {
+
+        abstract Interceptor <<Grpc.Core.Interceptors>>
+
+        class JwtInterceptor {
+            - grpcService: IGrpcService
+
+            + AddToken<TRequest, TResponse>(context: ClientInterceptorContext<TRequest, TResponse>): ClientInterceptorContext<TRequest, TResponse>
+        }
+        FrontendShared.Interceptors.Interceptor <|-down- FrontendShared.Interceptors.JwtInterceptor
+    }
+
+    package Services {
+
+        package Grpc {
+
+            interface IAuthService {
+                + ManagerLogin(string email, string password): Task<bool>
+                + LenderLogin(byte[] cardBytes, string password): Task<bool>
+                + LenderLookup(byte[] cardBytes): Task<string?>
+            }
+
+            class AuthService {
+                - client: AuthControllerClient
+                - grpcService: IGrpcService
+            }
+            FrontendShared.Services.Grpc.IAuthService <|-down- FrontendShared.Services.Grpc.AuthService
+
+            interface IGrpcService {
+                + Address: Uri
+                + JwtToken: string?
+            }
+
+            class GrpcService {
+
+            }
+            FrontendShared.Services.Grpc.IGrpcService <|-down- FrontendShared.Services.Grpc.GrpcService
+        }
+
+        interface INavigationService {
+            + NavigateToAsync<TViewModel>(): Task
+            + NavigateToAsync<TViewModel, TModel>(): Task
+        }
+
+        class NavigationService {
+            - mainWindow: MainWindowViewModel
+            - viewModelFactory: IViewModelFactory
+            - smartCardService: ISmartCardService
+        }
+        FrontendShared.Services.INavigationService <|-down- FrontendShared.Services.NavigationService
+
+        interface ISmartCardService {
+            + HasAvailableReader: bool
+            + ReadersAvailableChanged: event Action<bool>?
+
+            + SetCardDetectedCallback(callback: Func<byte[], Task<bool>>?): void
+            + Start(): bool
+            + Stop(): bool
+        }
+
+        class SmartCardService <<Disposable>> {
+            - GetUidApdu: byte[] {static} <<readonly>>
+            - _context: ISCardContext <<readonly>>
+            - _contextFactory: IContextFactory <<readonly>>
+            - _monitorFactory: IMonitorFactory <<readonly>>
+            - _monitors: ConcurrentDictionary<string, ISCardMonitor> <<readonly>>
+            - _cardDetectedCallback: Func<byte[], Task<bool>>?
+            - _cts: CancellationTokenSource?
+            - _disposed: bool
+
+            - WatchPlugEvents(ct: CancellationToken): Task
+            - AddReaderMonitor(readerName: string): void
+            - RemoveReaderMonitor(readerName: string): void
+            - TearDownAllMonitors(): void
+            - OnCardInserted(sender: object, e: CardStatusEventArgs): void
+            - ReadUid(readerName: string): byte[]?
+            - GetCurrentReaders(): IEnumerable<string>
+            - OnMonitorException(sender: object, e: CardStatusEventArgs): void {static}
+            - ThrowIfDisposed(): void
+        }
+        FrontendShared.Services.ISmartCardService <|-down- FrontendShared.Services.SmartCardService
+
+        interface IViewModelFactory {
+            + Get<TViewModel>: TViewModel
+        }
+
+        class ViewModelFactory {
+            - services: IServiceProvider
+        }
+        FrontendShared.Services.IViewModelFactory <|-down- FrontendShared.Services.ViewModelFactory
+    }
+
+}
+
+@enduml

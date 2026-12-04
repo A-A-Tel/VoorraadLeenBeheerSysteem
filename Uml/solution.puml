@@ -3,7 +3,9 @@
 
 !include ../Protos/Uml/protos.puml
 !include ../Backend/Uml/backend.puml
+!include ../Frontend.Shared/Uml/frontend-shared.puml
 
 Protos -[hidden]down- Backend
+Backend -[hidden]down- FrontendShared
 
 @enduml

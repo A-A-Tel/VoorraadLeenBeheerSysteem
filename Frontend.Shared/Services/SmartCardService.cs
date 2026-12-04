@@ -5,7 +5,24 @@ using PCSC.Monitoring;
 
 namespace FrontendShared.Services;
 
-public interface ISmartCardService : IDisposable
+/// <summary>
+///     A reactive, hot-pluggable smart card service that monitors all connected PC/SC
+///     readers simultaneously and invokes a user-supplied callback with the card UID
+///     whenever a card is presented to any reader.
+///     NuGet dependencies:
+///     PCSC            >= 6.x   (dotnet add package PCSC)
+///     Usage:
+///     <code>
+///     var svc = new SmartCardService();
+///     svc.SetCardDetectedCallback(uid =>
+///     Console.WriteLine("Card UID: " + BitConverter.ToString(uid)));
+///     svc.Start();
+///     // ... later ...
+///     svc.Stop();
+///     svc.Dispose();
+///     </code>
+/// </summary>
+public interface ISmartCardService
 {
     bool HasAvailableReader { get; }
 
@@ -34,7 +51,7 @@ public interface ISmartCardService : IDisposable
 ///     svc.Dispose();
 ///     </code>
 /// </summary>
-public sealed class SmartCardService : ISmartCardService
+public sealed class SmartCardService : ISmartCardService, IDisposable
 {
     /// <summary>The rate the plug events thread polls to check for new readers.</summary>
     private const int PollRate = 1_000;
